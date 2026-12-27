@@ -20,6 +20,24 @@ Every text model starts by turning words into vectors. The choice of representat
 
 ---
 
+## Pipeline
+
+```mermaid
+flowchart TB
+    T[raw text] --> W[word level]
+    T --> C[character level]
+    W --> B[binary · one-hot]
+    W --> N[count]
+    W --> F[frequency]
+    W --> I[TF-IDF]
+    W --> G[TF-IDF + bigrams]
+    W --> H[hashing · no vocabulary]
+    C --> CG[char 2–4 grams]
+    style I fill:#6a3fb5,color:#fff
+```
+
+---
+
 ## Project Structure
 
 ```
