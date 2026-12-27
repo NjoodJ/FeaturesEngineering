@@ -1,0 +1,44 @@
+[
+  {
+    "representation": "hashing",
+    "accuracy": 0.214,
+    "std": 0.014,
+    "seconds": 0.5
+  },
+  {
+    "representation": "binary",
+    "accuracy": 0.224,
+    "std": 0.004,
+    "seconds": 0.6
+  },
+  {
+    "representation": "count",
+    "accuracy": 0.224,
+    "std": 0.004,
+    "seconds": 0.6
+  },
+  {
+    "representation": "tfidf",
+    "accuracy": 0.225,
+    "std": 0.004,
+    "seconds": 0.6
+  },
+  {
+    "representation": "frequency",
+    "accuracy": 0.226,
+    "std": 0.003,
+    "seconds": 0.5
+  },
+  {
+    "representation": "tfidf_bigrams",
+    "accuracy": 0.226,
+    "std": 0.003,
+    "seconds": 0.6
+  },
+  {
+    "representation": "char_ngrams",
+    "accuracy": 0.71,
+    "std": 0.012,
+    "seconds": 3.1
+  }
+]

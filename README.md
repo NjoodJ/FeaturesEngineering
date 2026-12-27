@@ -47,8 +47,12 @@ FeaturesEngineering/
 │
 ├── Features Engineering.ipynb
 ├── text_features.py
+├── compare_representations.py
 ├── requirements.txt
 ├── README.md
+│
+├── examples/
+│   └── names-by-nationality.csv
 │
 └── data/
     └── IMDB Dataset.csv   (download, not stored in the repo)
@@ -93,6 +97,33 @@ On the IMDB data:
 
 ```bash
 python text_features.py --data "data/IMDB Dataset.csv" --n 1000
+```
+
+---
+
+## Does the representation matter? A measured answer
+
+`compare_representations.py` keeps the classifier fixed (logistic regression) and swaps only the representation, scored with 5-fold cross-validation. The bundled demo task is predicting nationality from a single name (3,614 names, 8 classes):
+
+| Representation | Accuracy |
+|----------------|----------|
+| hashing | 0.214 ± 0.014 |
+| binary | 0.224 ± 0.004 |
+| count | 0.224 ± 0.004 |
+| TF-IDF | 0.225 ± 0.004 |
+| frequency | 0.226 ± 0.003 |
+| TF-IDF + bigrams | 0.226 ± 0.003 |
+| **character 2–4 grams** | **0.710 ± 0.012** |
+
+<p align="center"><img src="assets/representations.png" width="600"></p>
+
+Every word-level representation lands at about 22%, close to always guessing the largest class. A name is a single word, so a name the model has not seen becomes an empty vector, whatever the weighting scheme. Character n-grams see `-ova`, `al `, `-moto` inside unseen names and triple the accuracy.
+
+**The lesson is the match between unit and data**, not that one method is best: on long reviews the same comparison favors word TF-IDF with bigrams. Run it on your data:
+
+```bash
+python compare_representations.py
+python compare_representations.py --data "data/IMDB Dataset.csv" --text-col review --label-col sentiment --n 5000
 ```
 
 ---
