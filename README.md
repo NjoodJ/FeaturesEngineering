@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/banner.png" width="100%"></p>
+
 # Feature Engineering for Text
 
 How raw text becomes numbers a model can learn from: one-hot encoding, bag of words, term frequency, TF-IDF, n-grams, character n-grams and feature hashing, shown on IMDB movie reviews.
